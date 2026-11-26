@@ -1,0 +1,169 @@
+
+package com.example.tasklist
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+data class Task(
+    val title: String,
+    val due: String,
+    var completed: Boolean
+)
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContent {
+            MaterialTheme {
+                TaskListScreen()
+            }
+        }
+    }
+}
+
+@Composable
+fun TaskSummaryHeader(
+    title: String,
+    remaining: Int,
+    progress: Float
+) {
+    val purple = Color(0xFF6750A4)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                color = Color(0xFFE8E0EB),
+                shape = RoundedCornerShape(16.dp)
+            )
+            .padding(16.dp)
+    ) {
+        Text(
+            text = title,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            text = "$remaining tasks left",
+            fontSize = 18.sp,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+
+        LinearProgressIndicator(
+            progress = { progress.coerceIn(0f, 1f) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 16.dp)
+                .height(6.dp),
+            color = purple,
+            trackColor = Color(0xFFD5C8E0)
+        )
+    }
+}
+
+@Composable
+fun TaskItem(task: Task) {
+    val purple = Color(0xFF6750A4)
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                color = Color(0xFFE8E0EB),
+                shape = RoundedCornerShape(16.dp)
+            )
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Checkbox(
+            checked = task.completed,
+            onCheckedChange = { task.completed = it },
+            colors = CheckboxDefaults.colors(
+                checkedColor = purple
+            )
+        )
+
+        Column(
+            modifier = Modifier.padding(start = 8.dp)
+        ) {
+            Text(
+                text = task.title,
+                fontSize = 18.sp,
+                textDecoration = if (task.completed)
+                    TextDecoration.LineThrough
+                else
+                    TextDecoration.None
+            )
+
+            Text(
+                text = "Due: ${task.due}",
+                fontSize = 16.sp
+            )
+        }
+    }
+}
+
+@Composable
+fun TaskListScreen() {
+
+    val tasks = remember {
+        mutableStateListOf(
+            Task("Buy groceries", "Tomorrow", false),
+            Task("Finish lab exercise", "Friday", true),
+            Task("Call the dentist", "Next week", false)
+        )
+    }
+
+    val remaining = tasks.count { !it.completed }
+
+    val progress = if (tasks.isNotEmpty()) {
+        tasks.count { it.completed }.toFloat() / tasks.size
+    } else {
+        0f
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFFAF9FA))
+            .padding(20.dp)
+    ) {
+
+        Text(
+            text = "My Tasks",
+            fontSize = 30.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        TaskSummaryHeader(
+            title = "Today",
+            remaining = remaining,
+            progress = progress
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        tasks.forEach { task ->
+            TaskItem(task = task)
+
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
