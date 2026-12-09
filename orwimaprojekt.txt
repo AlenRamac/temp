@@ -1,0 +1,31 @@
+# 1. Ime projekta
+
+Grčka mitologija – Svijet grčkih bogova
+
+# 2. Kratki opis web i mobilne aplikacije
+
+Projekt predstavlja informativnu web i mobilnu aplikaciju posvećenu grčkoj mitologiji, s naglaskom na najpoznatije grčke bogove. Korisnicima će omogućiti upoznavanje s bogovima, njihovim ulogama, moćima, simbolima i zanimljivostima iz grčke mitologije.
+
+Cilj projekta je omogućiti jednostavnije upoznavanje i učenje o grčkoj mitologiji kroz pregledno organizirane informacije i interaktivne sadržaje.
+
+Web aplikacija bit će organizirana u nekoliko stranica s jednostavnom navigacijom, dok će mobilna aplikacija uz pregled informacija o bogovima nuditi i dodatne interaktivne funkcionalnosti.
+
+Za izradu web aplikacije koristit će se HTML, CSS i JavaScript, a za izradu mobilne aplikacije koristit će se programski jezik Kotlin u razvojnom okruženju Android Studio.
+
+Dizajn obje aplikacije bit će inspiriran antičkom Grčkom, uz odgovarajuće boje, slike i jednostavan raspored sadržaja.
+
+# 3. Glavne funkcionalnosti
+
+Web aplikacija:
+
+- Početna stranica: Kratki uvod u grčku mitologiju, njezino podrijetlo i najpoznatije bogove, uz odgovarajuće slike.
+- Grčki bogovi: Prikaz najpoznatijih grčkih bogova (Zeus, Posejdon, Had, Atena, Afrodita, Ares i drugi) u obliku kartica sa slikama i kratkim opisima. Dodatno će biti prikazan tablični pregled bogova s njihovim područjima djelovanja i simbolima.
+- Galerija: Galerija slika grčkih bogova i poznatih mitoloških prikaza.
+- Kontakt: Jednostavna kontakt forma putem koje korisnici mogu unijeti svoje ime, e-mail adresu i poruku. Forma će sadržavati osnovnu provjeru unesenih podataka.
+
+Mobilna aplikacija:
+
+- Početna stranica: Kratki uvod u grčku mitologiju i pristup glavnim funkcionalnostima aplikacije.
+- Pregled bogova: Prikaz popisa najpoznatijih grčkih bogova s mogućnošću odabira pojedinog boga i pregleda detaljnijih informacija.
+- Favoriti: Mogućnost označavanja omiljenih bogova i pregled zasebnog popisa označenih bogova. Favoriti će se spremati na uređaju.
+- Kviz: Interaktivni kviz o grčkoj mitologiji s pitanjima i nekoliko ponuđenih odgovora. Nakon odabira odgovora korisnik dobiva povratnu informaciju o točnosti, a na kraju kviza prikazuje se ukupan broj točnih odgovora. Kviz je moguće ponovno pokrenuti.
